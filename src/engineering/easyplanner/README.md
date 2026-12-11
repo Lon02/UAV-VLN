@@ -2,7 +2,7 @@
 
 面向本机低速、低高度任务的 EGO 家族迁移：保留 B 样条和 L-BFGS rebound/refine，加入局部占据、围栏、运动策略和 PX4 衔接。产品目录叫 easyplanner；ROS 包及消息仍为 `ego_planner`。[来源与取舍](SOURCE)。
 
-空场、单箱、双箱以及搜索接近已有实飞记录；[最新任务](../object_search/log/easyplanner_20261030_181953/README.md)完成到位与自动降落。[规划实飞索引](../offboard/log/README.md)保留历史对照，当前参数以 YAML 为准。
+空场、单箱、双箱以及搜索接近已完成实机验证，当前参数以各模块 YAML 配置为准。
 
 ## 编译与入口
 
@@ -34,7 +34,7 @@ PYTHONNOUSERSITE=1 MAKEFLAGS='-j2 -l2' colcon --log-base /tmp/ego-planner-build-
 - 地图用扫描端点，不用 FAST-LIO 累积地图。体素 **0.10 m**，机体周围 **4×4×4 m** 滚动窗口、**2.5 m 三维距离**；保留 **0.3 s**，超时 **0.5 s**，不存永久地图或做概率三态融合。
 - 水平膨胀 **0.60 m**，显示不垂直膨胀；查询覆盖参考点向下 **0.30 m**、向上 **0.11 m**。点、线、曲线和 A* 共用查询，局部/存储边界外阻挡。
 - 地面存储下界 **−0.46 m**，规划高度带 **[0.15,0.25] m**。优化软清距 **0.20 m**，路线引导偏好 **0.25 m**；是偏好，不封死窄通道。
-- 目标场地由[贴边记录](log/field_20261026_214346_986899/analysis/summary.json)拟合：X **[−0.90,5.60] m**、Y **[−1.20,4.95] m**、Z **[−0.26,2.74] m**。定位从同一物理起点与朝向初始化，`takeoff_offset=[0,0,0]`；换起点/朝向要重新对应。
+- 目标场地边界由实测手持贴边拟合：X **[−0.90,5.60] m**、Y **[−1.20,4.95] m**、Z **[−0.26,2.74] m**。定位从同一物理起点与朝向初始化，`takeoff_offset=[0,0,0]`；换起点/朝向要重新对应。
 - 参考围栏每边内缩约 **0.60 m**，由全航向外廓半径 **0.5303 m＋0.07 m** 预留组成；检查目标、完整曲线和停车延续。实际漂移仍需留空间，隐藏黄框不会取消约束。
 
 ## 目标与运动行为
@@ -62,7 +62,7 @@ RViz 只取 X/Y，高度沿本次悬停参考 **+0.2 m**，箭头不指定最终
 - `planning/trajectory` 携带完整位置/航向/行为，采样到标准 `offboard/reference`；[执行接口](../offboard/README.md#服务与轨迹接口)。
 - 运行和回放统一用 [`visualization.rviz`](config/visualization.rviz)：黑背景、实心膨胀体素、青色场地、粉色规划轨迹、橙色实际路径，默认不显示黄框、局部窗口、Displays 或相机面板。
 - 独立 RGB 复用[相机窗口配置](../../platform/camera/README.md)，与 RViz 恢复相同位置、尺寸及置顶状态。RViz 调整后 Ctrl+S 保存。
-- 手持记录保存至 `log/boundary_日期_时间/`，不录 RGB 或规划轨迹；纯规划在 `src/engineering/offboard/log/`，搜索在 `src/engineering/object_search/log/`。定位只写运行日志。[记录索引](log/README.md)。
+- 手持记录保存至 `log/boundary_日期_时间/`，不录 RGB 或规划轨迹；纯规划在 `src/engineering/offboard/log/`，搜索在 `src/engineering/object_search/log/`。定位只写运行日志（运行录包目录均不纳入 Git）。
 
 回放用包内点云按当前配置重建地图；规划轨迹优先显示历史 Path，旧包从 B 样条还原，不重新规划。RGB 显示已录图像，不补帧、不启动模型。
 

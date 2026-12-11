@@ -52,7 +52,7 @@ Ctrl+C：任务自建的执行节点请求 Position 交接；复用已有节点�
 
 ## 录包
 
-纯规划保存到本模块 `log/easyplanner_日期_时间/rosbag2/`（北京时间），搜索任务保存到 `src/engineering/object_search/log/`。保留点云、实际占据、目标/规划轨迹、采样/下发、LIO/PX4、IMU、RC、TF、时间同步和当次配置；不录未压缩 RGB 或可重算的膨胀点云。旧 `log/point_navigation/` 仍可回放。ULog 另行下载，[日志索引](log/README.md)。
+纯规划保存到本模块 `log/easyplanner_日期_时间/rosbag2/`（北京时间），搜索任务保存到 `src/engineering/object_search/log/`。保留点云、实际占据、目标/规划轨迹、采样/下发、LIO/PX4、IMU、RC、TF、时间同步和当次配置；不录未压缩 RGB 或可重算的膨胀点云。ULog 从飞控另行下载；运行录包不纳入 Git。
 
 普通给点录相机 JPEG；搜索录检测元数据与最高 5 Hz 的带框画面，不录 30 FPS 原图。录包按所选话题原频率保存，实时窗口仍显示 30 FPS 相机流。回放差异见[相机说明](../../platform/camera/README.md)。
 

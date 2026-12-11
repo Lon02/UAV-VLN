@@ -1,6 +1,6 @@
 # UAV-VLN 工程基线
 
-本仓库保存 550 四旋翼无人机的**实机工程基线**（定位、避障规划、Offboard 飞行执行、RGB 感知与几何目标搜索），作为后续视觉语言导航（VLN）科研开发的统一底层底座。
+本仓库保存 550 四旋翼无人机的**实机工程基线**（定位、点云避障规划、Offboard 飞行执行、RGB 纸箱感知与几何目标搜索），作为后续视觉语言导航（VLN）科研开发的统一底层底座。
 
 ## 目录结构
 
@@ -8,7 +8,7 @@
 .
 ├── scripts/                    # 实机一键入口脚本
 │   ├── localization.sh         # 启动雷达驱动 + FAST-LIO2 + MAVROS + 位姿输出
-│   ├── easyplanner.sh          # 自动起飞 0.2 m + 点云避障 + RViz/外部给点
+│   ├── easyplanner.sh          # 自动起飞 0.2 m + 点云避障 + 给点导航
 │   ├── object_search.sh        # 几何前沿探索 + 纸箱感知 + 避障接近 + 自动降落
 │   ├── map_record.sh           # 定位后手持录包（不解锁、不起飞）
 │   └── map_replay.sh           # 独立 ROS 域离线回放最新完整录包
@@ -25,8 +25,8 @@
 ```
 
 各模块详细说明与首次编译步骤见子目录 README：
-- 共用底层：[定位](src/platform/fast_lio2/README.md)、[相机采集](src/platform/camera/README.md)
-- 工程基线：[规划](src/engineering/easyplanner/README.md)、[飞行执行](src/engineering/offboard/README.md)、[感知](src/engineering/perception/README.md)、[目标搜索](src/engineering/object_search/README.md)
+- **共用底层**：[定位](src/platform/fast_lio2/README.md)、[相机采集](src/platform/camera/README.md)、[MID-360S 用户手册](src/platform/livox_driver2/docs/Mid-360S_产品用户手册.pdf)
+- **工程基线**：[规划](src/engineering/easyplanner/README.md)、[飞行执行](src/engineering/offboard/README.md)、[感知](src/engineering/perception/README.md)、[目标搜索](src/engineering/object_search/README.md)
 
 ## 运行入口
 
@@ -72,7 +72,7 @@ bash /data/scripts/object_search.sh --no-rviz
 | 飞控安装 | 俯视几何中心向左 2 cm、向前 4 cm，高度约与机体参考点相同 |
 | 雷达安装 | `base_link` 下 `(0.02, 0, -0.15) m`，内禀旋转 `R_B_L = Rz(90°) Rx(150°)` |
 | 相机安装 | `base_link` 下 `(0.090, 0.020, 0.020) m`，RPY `[0, 7, 0]°`（向下俯 7°） |
-| 高度基准 | 落地时参考点离地约 `0.26 m`（`odom` 中地面 `z = -0.26 m`）；起飞 `0.20 m` 后参考点离地约 `0.46 m` |
+| 高度基准 | 落地时参考点离地约 `0.26 m`（`odom` 中地面 `z = -0.26 m`）；起飞 `0.20 m` 后参考点离地约 `0.46 m`，雷达原点离地约 `0.31 m` |
 
 ## 系统级硬件配置备份
 

@@ -45,6 +45,4 @@ ROS_LOCALHOST_ONLY=1 PYTHONDONTWRITEBYTECODE=1 python3 /data/src/platform/camera
 
 `config/mount.yaml`：`base_link → camera_link` 平移 **[0.090, 0.020, 0.020] m**，即前 9 cm、左 2 cm、上 2 cm；RPY 为 **[0,7,0]°**，在 FLU 中表示镜头向下俯 7°。这是安装角补偿，不要再额外转动镜头。基准为机体左侧深度镜头（正面照片右侧）。RGB 偏置、双目基线及光学轴旋转沿驱动厂家标定。
 
-平移为手量值，7° 是[远处纸箱投影对照](../../engineering/object_search/log/easyplanner_20261030_145219/analysis/README.md)的工程估计；[地面近/远核对](../../engineering/perception/log/mount_checks_20261030/README.md)及后续搜索接近已完成，最新结果见[18:19 实飞](../../engineering/object_search/log/easyplanner_20261030_181953/README.md)。修改安装后重启相机入口加载 TF。被遮挡的投射器不参与当前 RGB＋雷达方案。
-
-[帧率与资源摘要](log/README.md)。
+平移为手量值，7° 为实测投影标定估计，已完成地面近/远核对及实飞验证。修改安装后重启相机入口加载 TF。被遮挡的投射器不参与当前 RGB＋雷达方案。

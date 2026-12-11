@@ -36,7 +36,7 @@ bash /data/scripts/object_search.sh
 - 已检查停车后的受阻结果可为同一纸箱重选，排除失败点周围 0.25 m；最多重选 **3 次**、完成 **3 个绕行位置**，接近预算 **180 s**。无可用位置或预算用尽则检查停车后 Land。
 - **只有最终停点实际位置/航向/速度到位，连续稳定 2 s 才完成并 Land**；绕行到位不算成功。人工接管、取消或执行许可丢失不自动重试。
 
-[最新实飞](log/easyplanner_20261030_181953/README.md)一次接近成功，移动误差 P95 4.7 cm，未触发绕行中继；该分支的证据见[六场景原生离线联调](log/approach_regions_20261030/README.md)。
+该链路已完成实机搜索接近、停稳 2 s 与自动降落验证（移动误差 P95 约 4.7 cm），绕行中继分支已通过离线多场景回归。
 
 ## 文件与记录
 
@@ -49,10 +49,10 @@ bash /data/scripts/object_search.sh
 
 交接时主要查看 `/object_search/state` 的阶段、锁定目标、下发停点、重试及结束原因，结合规划 Action 与 `/offboard/state` 区分任务决策和实际执行。
 
-录包在 `log/easyplanner_日期_时间/`，保留点云、TF、检测图像/定位、任务交接、规划控制反馈及当次源码配置，正常降落录到确认上锁。回放使用 `scripts/map_replay.sh`，实飞与取舍见[记录索引](log/README.md)。
+录包保存在 `log/easyplanner_日期_时间/`（不纳入 Git），保留点云、TF、检测图像/定位、任务交接、规划控制反馈及当次源码配置，正常降落录到确认上锁。回放使用 `scripts/map_replay.sh`。
 
 关键离线回归不启动飞行；加载 ROS 和 easyplanner 环境后运行：
 
 ```bash
-python3 -m unittest discover -s /data/src/engineering/object_search/tests -v
+PYTHONNOUSERSITE=1 python3 -m unittest discover -s /data/src/engineering/object_search/tests -v
 ```

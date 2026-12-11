@@ -30,7 +30,7 @@ bash /data/scripts/localization.sh
 - `config/body.yaml`：雷达相对机体安装与静止初始化；`config/mavros.yaml`：USB、对时与插件。
 - `src/localization.py`：启动/监测/退出；`src/laserMapping.cpp`：定位去畸变；`src/pose_output.py`：机体转换与外部输出。
 
-日志在 `log/localization.log`、`log/ros/`。当前使用名义安装和自动静止初始化；候选外参回退记录在 `log/rollback_20261027/`。
+日志在 `log/localization.log`、`log/ros/`（不纳入 Git）。当前使用名义安装和自动静止初始化。
 
 同级 `../livox_driver2/` 收纳驱动、SDK 和手册，保留独立 `build.sh`；消息包仍为 `livox_ros_driver2`，不改变雷达输入和定位配置。
 

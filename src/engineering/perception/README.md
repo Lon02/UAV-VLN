@@ -40,4 +40,4 @@ TF 稍晚到达时工作线程最多等 **0.12 s**，不阻塞接收、不用最
 
 `models/yoloe-26s-cardboard-480x864/` 是唯一当前运行模型。`.venv` 只加载 OpenVINO，不加载 Torch；`.venv-export`、26s 原权重和 `mobileclip2_b.ts` 仅供导出。首次安装或更改固定提示/输入尺寸后运行 `bash /data/src/engineering/perception/setup.sh`，不需要训练；日常运行直接复用环境。[来源与许可](SOURCE)。
 
-`log/<时间>/` 保存配置、检测和有界无损图像证据：每秒一组，丢失/恢复补样，最多 **600 组**。实飞由统一录包保留雷达，不另存稠密目标点云。[保留记录](log/README.md)／[相机资源测量](../../platform/camera/log/README.md)。
+`log/<时间>/` 保存配置、检测和有界无损图像证据：每秒一组，丢失/恢复补样，最多 **600 组**。实飞由统一录包保留雷达，不另存稠密目标点云（运行日志与模型权重均不纳入 Git）。
