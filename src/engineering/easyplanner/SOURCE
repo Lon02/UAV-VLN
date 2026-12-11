@@ -1,0 +1,54 @@
+repository: https://github.com/ZJU-FAST-Lab/ego-planner-swarm
+branch: ros2_version
+commit: 23a8d5a191711dd65633df689bd00f55d4dea8f9
+cross_reference: /data/references/planning/EGO-Swarm (ROS 1 master), /data/references/planning/Fast-Drone-250
+scope: single-drone local planning for this PX4-controlled vehicle; no px4ctrl or external attitude/thrust controller.
+compatibility: product directory easyplanner; ROS package, namespace and message types remain ego_planner for existing callers and bags. Free-space/native preview contracts remain available; the formal flight mission uses local_obstacles, never a stale-sensor fallback.
+
+Retained EGO core
+- Uniform B-splines, polynomial initialization, L-BFGS rebound/refine, geometric A* rebound guidance and boundary-preserving native time refinement.
+- Future reference PVA as the replan boundary; intermediate local targets retain nonzero velocity, final goals alone request rest.
+- Bspline geometry message retained; MotionTrajectory adds one atomic position/yaw/behavior schedule.
+
+Project implementation and repairs
+- planner_node.cpp: transactional goal/candidate commit, bounded shared planning budget, exact future activation and old-reference timeline validation, source permissions and failure states. Ordinary optimizer rejection keeps a safe live curve or uses checked braking; observed obstruction stops wait BLOCKED for an explicit goal, while lost inputs/unavailable safe stops request Land through Offboard.
+- planner_manager.cpp / bspline_optimizer.cpp: accepted L-BFGS iterate restoration, late empty warm-start regeneration, moving-boundary initialization, fixed initial PVA, final-only rest boundary, horizontal-norm/3-D jerk checks, bounded refinement and full result revalidation. Zero-initial-PVA retiming preserves geometry; moving retiming restores exact PVA and the optimized exit derivatives.
+- map_input.cpp / local_map.cpp: measurement-time odom transform, measured body-envelope filtering, current-scan binary endpoints with finite temporal retention, inflation, shared body-height queries and complete cubic-curve checks. No ESDF, raycasting, tri-state fusion or permanent map.
+- field.cpp / clearance.cpp / astar.cpp: shared physical field/body-inset bounds; exact cubic coordinate extrema; finite RAII search, stable heap entries, voxel-centered vertices and segment checks. Mission endpoints stay exact. Optimizer-only occupied control-point guidance uses a separate endpoint-adjustment API.
+- curve_heading.h / yaw_trajectory.h: spatial forward-chord headings, acceleration-limited angular profiles and latest-goal handling. Static departure aligns to a checked route, retains it across TURN, then revalidates the current map and stopping continuation before MOVE. BRAKE ends current angular momentum rather than inheriting a cancelled yaw tail.
+- planner_node.cpp departure admission: after a completed, actually settled TURN, small updated-route heading differences may join MOVE through the existing continuous yaw schedule. Initial departure and larger changes retain turn-first admission; position geometry, collision checks and angular limits are unchanged. Flight 68 exercised a 7.28-degree correction without an extra TURN; see ../offboard/log/easyplanner_20261029_192148/analysis/REVIEW.md.
+- segment_timing.cpp / trajectory_quality.cpp: arc-normalized bending, bounded geometric time fitting, one clearance-aware LOS/A* seed alternative, shared time/progress/curvature/clearance/feedforward-workload objective and final stopping-reserve preference. Exact endpoint PVA, uniform-cubic representation and all hard checks remain mandatory; no sample clipping/filtering or online feedback compensation.
+- trajectory_sampler.cpp: scheduled C2 position handovers and continuous yaw angle/rate at 50 Hz, standard trajectory_msgs/MultiDOFJointTrajectory to Offboard; no direct MAVROS writer.
+- EKF state is transformed with Offboard's fixed epoch-bound alignment; LIO remains separate for mapping/arrival/display. Independent measurement ages are checked; no online position-bias correction or LIO-attitude/EKF-velocity mixing.
+- One shared RViz preset, independent subscriptions, camera launched through the official C++ component; sensor-only replay runs in a separate ROS domain. Image processing does not pass through Python mission code.
+
+Source references and adaptation boundaries
+- EGO/Fast-Drone forward-chord yaw and short-displacement heading hold:
+  https://github.com/ZJU-FAST-Lab/ego-planner-swarm/blob/master/src/planner/plan_manage/src/traj_server.cpp
+- PX4 v1.16.2 HeadingSmoothing/VelocitySmoothing duration and wrapping mathematics, adapted to scheduled double-precision yaw with arbitrary initial rate; BSD notices retained in include/ego_planner/yaw_trajectory.h:
+  https://github.com/PX4/PX4-Autopilot/tree/v1.16.2/src/lib/motion_planning
+- Nav2 Rotation Shim / KeepoutFilter: behavior and keep-in-overlay ideas only; no Nav2 dependency:
+  https://docs.nav2.org/rolling/configuration_and_development/configuration_guide/controller_plugins/configuring_rotation_shim_controller/
+  https://docs.nav2.org/rolling/configuration_and_development/configuration_guide/core_servers/costmap_2d/costmap_filters/keepout_filter/
+- STVL: finite observation-expiry concept only, not a STVL/OpenVDB migration:
+  https://github.com/SteveMacenski/spatio_temporal_voxel_layer
+- Fast-Planner path-guided candidate optimization, distance-gradient preferences and bounded optimizer time; EGO rebound/refine remains the execution optimizer:
+  https://github.com/HKUST-Aerial-Robotics/Fast-Planner/blob/master/fast_planner/plan_manage/src/planner_manager.cpp
+  https://github.com/HKUST-Aerial-Robotics/Fast-Planner/blob/master/fast_planner/bspline_opt/src/bspline_optimizer.cpp
+- Nav2 soft potential fields and arc-based curvature costs: independently adapted objectives, not imported costmaps/controllers:
+  https://docs.nav2.org/rolling/configuration_and_development/tuning_guide/#inflation-potential-fields
+  https://github.com/ros-navigation/navigation2/blob/main/nav2_constrained_smoother/include/nav2_constrained_smoother/smoother_cost_function.hpp
+- TOPPRA path/time separation and Ruckig jerk-limited transition principles inform the bounded timing preference; neither solver/library is imported:
+  https://hungpham2511.github.io/toppra/index.html
+  https://github.com/pantor/ruckig
+- FASTER backup-stop principle informs the non-final stopping-continuation check; no MIQP, known-free-space representation or visibility guarantee is migrated:
+  https://arxiv.org/abs/2001.04420
+
+Current baseline and evidence
+- Flight 51 motion implementation plus departure_invalidation_reason diagnostics and obstacle-stop repairs. Subsequent real task flights exercised checked stopping and final-goal obstruction; current approach completed in ../object_search/log/easyplanner_20261030_181953/. Current numeric configuration is authoritative in config/*.yaml, not historical change reports.
+- Field/current-scan inputs and live/replay visualization: log/README.md and the referenced handheld recordings.
+- Flight evidence: ../offboard/log/README.md, especially flights 43/45/47/49/51. Flight ULogs live under ../offboard/log/flight_review_20261027/raw/; configuration snapshots remain unchanged in their bag directories.
+- Soft clearance, motion efficiency, route/time fitting, staged departure, execution-quality comparisons: log/implementation_notes/. Short-term revision penalties, final-trajectory freezing and a larger no-replan distance were evaluated but NOT adopted; retained numerical comparisons are indexed there.
+- Route-only 25 cm quadratic comfort preference, with unchanged native 20 cm cubic rebound/refine: log/route_clearance_20261030/. Stronger whole-optimizer penalties were tested and declined after moving-boundary heading failures.
+- Native/map/field/runtime/navigation checks are maintained in tests/. Offline reference/kinematic tests and flight observations are identified separately in their reports.
+- Observation-coverage gating, perception-aware planning and high-frequency upper-task goal policy remain deferred. No control gains or PX4 parameters are read/written by this planner.

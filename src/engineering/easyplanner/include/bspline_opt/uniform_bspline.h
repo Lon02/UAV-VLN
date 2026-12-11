@@ -1,0 +1,91 @@
+#ifndef _UNIFORM_BSPLINE_H_
+#define _UNIFORM_BSPLINE_H_
+
+#include <Eigen/Eigen>
+#include <algorithm>
+#include <iostream>
+
+using namespace std;
+
+namespace ego_planner
+{
+  // An implementation of non-uniform B-spline with different dimensions
+  // It also represents uniform B-spline which is a special case of non-uniform
+  class UniformBspline
+  {
+  private:
+    // control points for B-spline with different dimensions.
+    // Each row represents one single control point
+    // The dimension is determined by column number
+    // e.g. B-spline with N points in 3D space -> Nx3 matrix
+    Eigen::MatrixXd control_points_;
+
+    int p_{0}, n_{0}, m_{0}; // p degree, n+1 control points, m = n+p+1
+    Eigen::VectorXd u_; // knots vector
+    double interval_{0.}; // knot span \delta t
+
+    Eigen::MatrixXd getDerivativeControlPoints();
+
+    double limit_vel_xy_{0.}, limit_acc_xy_{0.}, limit_jerk_{0.};
+    double limit_vel_{0.}, limit_acc_{0.}, limit_ratio_{0.}, feasibility_tolerance_{0.}; // physical limits and time adjustment ratio
+
+  public:
+    UniformBspline() {}
+    UniformBspline(const Eigen::MatrixXd &points, const int &order, const double &interval);
+    ~UniformBspline();
+
+    Eigen::MatrixXd get_control_points(void) { return control_points_; }
+
+    // initialize as an uniform B-spline
+    void setUniformBspline(const Eigen::MatrixXd &points, const int &order, const double &interval);
+
+    // get / set basic bspline info
+
+    void setKnot(const Eigen::VectorXd &knot);
+    Eigen::VectorXd getKnot();
+    Eigen::MatrixXd getControlPoint();
+    double getInterval();
+    bool getTimeSpan(double &um, double &um_p);
+
+    // compute position / derivative
+
+    Eigen::VectorXd evaluateDeBoor(const double &u);                                               // use u \in [up, u_mp]
+    inline Eigen::VectorXd evaluateDeBoorT(const double &t) { return evaluateDeBoor(t + u_(p_)); } // use t \in [0, duration]
+    UniformBspline getDerivative();
+
+    // 3D B-spline interpolation of points in point_set, with boundary vel&acc
+    // constraints
+    // input : (K+2) points with boundary vel/acc; ts
+    // output: (K+6) control_pts
+    static void parameterizeToBspline(const double &ts, const vector<Eigen::Vector3d> &point_set,
+                                      const vector<Eigen::Vector3d> &start_end_derivative,
+                                      Eigen::MatrixXd &ctrl_pts);
+
+    // Pin only the initial PVA; leave native free-end optimisation unchanged.
+    static void setStartState(Eigen::MatrixXd &points, double dt,
+                              const Eigen::Vector3d &p, const Eigen::Vector3d &v,
+                              const Eigen::Vector3d &a);
+
+    /* check feasibility, adjust time */
+
+    void setPhysicalLimits(const double &vel, const double &acc, const double &tolerance);
+    // Optional extensions: legacy users of setPhysicalLimits retain axis-only checks.
+    void setHorizontalLimits(double velocity, double acceleration) {
+      limit_vel_xy_=velocity;limit_acc_xy_=acceleration;
+    }
+    void setJerkLimit(double jerk) { limit_jerk_=jerk; }
+    bool checkFeasibility(double &ratio, bool show = false);
+    void lengthenTime(const double &ratio);
+
+    /* for performance evaluation */
+
+    double getTimeSum();
+    double getLength(const double &res = 0.01);
+    double getJerk();
+    void getMeanAndMaxVel(double &mean_v, double &max_v);
+    void getMeanAndMaxAcc(double &mean_a, double &max_a);
+
+    EIGEN_MAKE_ALIGNED_OPERATOR_NEW
+  };
+} // namespace ego_planner
+#endif

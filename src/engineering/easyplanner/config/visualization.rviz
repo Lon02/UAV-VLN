@@ -1,0 +1,196 @@
+Panels: []
+Visualization Manager:
+  Class: ''
+  Global Options:
+    Background Color: 0; 0; 0
+    Fixed Frame: odom
+    Frame Rate: 30
+  Displays:
+  - Class: rviz_default_plugins/MarkerArray
+    Name: Field and reference fence
+    Enabled: true
+    Topic:
+      Value: /planning/workspace
+      Reliability Policy: Reliable
+      Durability Policy: Transient Local
+      History Policy: Keep Last
+      Depth: 1
+    Namespaces:
+      workspace: true
+      reference_fence: false
+    Value: true
+  - Class: rviz_default_plugins/PointCloud2
+    Name: Raw occupied voxels
+    Enabled: false
+    Topic:
+      Value: /planning/map/occupied
+      Reliability Policy: Best Effort
+      Durability Policy: Volatile
+      Depth: 1
+    Style: Boxes
+    Size (m): 0.1
+    Alpha: 1
+    Position Transformer: XYZ
+    # Color by the odom-frame height field, not LiDAR return intensity.
+    Color Transformer: Intensity
+    Channel Name: z
+    Use rainbow: false
+    Min Color: 45; 95; 70
+    Max Color: 105; 165; 235
+    Autocompute Intensity Bounds: false
+    Min Intensity: -0.26
+    Max Intensity: 0.65
+    Decay Time: 0
+    Value: false
+  - Class: rviz_default_plugins/PointCloud2
+    Name: Inflated obstacles (XY)
+    Enabled: true
+    Topic:
+      Value: /planning/map/inflated
+      Reliability Policy: Best Effort
+      Durability Policy: Volatile
+      Depth: 1
+    Style: Boxes
+    Size (m): 0.1
+    Alpha: 1
+    Position Transformer: XYZ
+    # Color by the odom-frame height field, not LiDAR return intensity.
+    Color Transformer: Intensity
+    Channel Name: z
+    Use rainbow: false
+    Min Color: 45; 95; 70
+    Max Color: 105; 165; 235
+    Autocompute Intensity Bounds: false
+    Min Intensity: -0.26
+    Max Intensity: 0.65
+    Decay Time: 0
+    Value: true
+  - Class: rviz_default_plugins/MarkerArray
+    Name: Local query window
+    Enabled: false
+    Topic:
+      Value: /planning/map/bounds
+      Reliability Policy: Reliable
+      Durability Policy: Transient Local
+      Depth: 1
+    Namespaces: {}
+    Value: false
+  - Class: rviz_default_plugins/Axes
+    Name: Start axes (odom)
+    Enabled: true
+    Reference Frame: <Fixed Frame>
+    Length: 0.25
+    Radius: 0.008
+    Value: true
+  - Class: rviz_default_plugins/Pose
+    Name: Body pose (live)
+    Enabled: true
+    Topic:
+      Value: /planning/body_pose
+      Reliability Policy: Reliable
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Depth: 1
+    Shape: Axes
+    Axes Length: 0.375
+    Axes Radius: 0.03
+    Value: true
+  - Class: rviz_common/Group
+    Name: Planning
+    Enabled: true
+    Value: true
+    Displays:
+    - Class: rviz_default_plugins/Marker
+      Name: Flight goal
+      Enabled: true
+      Topic:
+        Value: /goal_point
+        Reliability Policy: Reliable
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Depth: 2
+      Namespaces: {}
+      Value: true
+    - Class: rviz_default_plugins/Path
+      Name: Planned trajectory
+      Enabled: true
+      Topic:
+        Value: /planning/path
+        Reliability Policy: Reliable
+        Durability Policy: Transient Local
+        History Policy: Keep Last
+        Depth: 1
+      Buffer Length: 1
+      Line Style: Billboards
+      Line Width: 0.065
+      Color: 255; 100; 210
+      Alpha: 1
+      Pose Style: None
+      Offset:
+        X: 0
+        Y: 0
+        Z: 0
+      Value: true
+    - Class: rviz_default_plugins/Path
+      Name: Actual body path
+      Enabled: true
+      Topic:
+        Value: /planning/actual_path
+        Reliability Policy: Reliable
+        Durability Policy: Transient Local
+        History Policy: Keep Last
+        Depth: 1
+      Buffer Length: 1
+      Line Style: Billboards
+      Line Width: 0.035
+      Color: 255; 165; 70
+      Alpha: 1
+      Pose Style: None
+      Offset:
+        X: 0
+        Y: 0
+        Z: 0
+      Value: true
+  - Class: rviz_default_plugins/Marker
+    Name: Locked target
+    Enabled: true
+    Value: true
+    Topic:
+      Value: /object_search/target_marker
+      Reliability Policy: Reliable
+      Durability Policy: Transient Local
+      Depth: 1
+  Enabled: true
+  Name: root
+  Tools:
+  - Class: rviz_default_plugins/Interact
+  - Class: rviz_default_plugins/MoveCamera
+  - Class: rviz_default_plugins/Select
+  - Class: rviz_default_plugins/FocusCamera
+  - Class: rviz_default_plugins/Measure
+  - Class: rviz_default_plugins/SetGoal
+    Topic: /move_base_simple/goal
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Name: Current View
+      Target Frame: base_link
+      Distance: 7.0
+      Pitch: 1.1
+      Yaw: 3.14159265
+      Focal Point:
+        X: 0
+        Y: 0
+        Z: 0
+      Near Clip Distance: 0.01
+      Focal Shape Size: 0.05
+      Focal Shape Fixed Size: true
+    Saved: null
+  Value: true
+Window Geometry:
+  Hide Left Dock: true
+  Hide Right Dock: true
+  Width: 978
+  Height: 1000
+  X: 78
+  Y: 35

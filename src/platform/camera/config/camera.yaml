@@ -1,0 +1,29 @@
+/camera/camera:
+  ros__parameters:
+    enable_color: true
+    # Target geometry comes from LiDAR; keep acquisition RGB-only.
+    enable_depth: false
+    enable_infra: false
+    enable_infra1: false
+    enable_infra2: false
+    enable_gyro: false
+    enable_accel: false
+    rgb_camera.color_profile: "848x480x30"
+    rgb_camera.color_format: RGB8
+    rgb_camera.enable_auto_exposure: true
+    rgb_camera.enable_auto_white_balance: true
+    # Keep 30 FPS instead of allowing low-light exposure to lower the rate.
+    rgb_camera.auto_exposure_priority: false
+    rgb_camera.power_line_frequency: 1  # 50 Hz indoor anti-flicker
+    # Favor foreground objects against bright walls/windows; verified in this room.
+    rgb_camera.backlight_compensation: true
+    depth_module.depth_profile: "848x480x15"
+    depth_module.depth_format: Z16
+    align_depth.enable: false
+    enable_sync: false
+    enable_rgbd: false
+    pointcloud.enable: false
+    colorizer.enable: false
+    color_qos: DEFAULT
+    depth_qos: DEFAULT
+    wait_for_device_timeout: 5.0

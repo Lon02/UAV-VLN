@@ -1,0 +1,8 @@
+# User-measured translation; pitch estimated from the 20261030_145219 projection.
+# Anchor: body-left stereo IR lens (infra1/depth origin), photo's right red box.
+# Both frames use forward/left/up axes. Positive pitch rotates camera +X down.
+parent_frame: base_link
+child_frame: camera_link
+translation_m: [0.090, 0.020, 0.020]
+rotation_rpy_deg: [0.0, 7.0, 0.0]
+# Internal stereo baseline, RGB offsets and optical rotations remain factory-calibrated.

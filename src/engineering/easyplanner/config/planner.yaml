@@ -1,0 +1,53 @@
+/**:
+  ros__parameters:
+    frame_id: odom
+    environment: free_space  # explicit test assumption; NOT a sensor fallback
+    input_mode: localization_px4
+    odometry_topic: planning/odometry  # used only with input_mode=odometry
+    goal_topic: /move_base_simple/goal
+    goal_height: 0.20        # RViz 2-D clicks keep this height, not upstream 1 m
+    execution_mode: false   # preview remains planning-only; the flight launch overrides this
+    handover_lead_s: 0.10   # execution only: schedule activation 5 sample periods ahead
+    # Execution behavior only; not PX4 parameters or flight-calibrated guarantees.
+    yaw_rate_limit_deg_s: 10.0
+    yaw_acceleration_deg_s2: 7.5
+    heading_lookahead_s: 1.0 # nominal-speed lookahead: 1 s * 0.2 m/s = fixed 0.2 m along the curve
+    turn_before_move_deg: 30.0  # moving: brake before larger heading changes
+    heading_tolerance_deg: 5.0 # at rest: turn first outside this tolerance
+    departure_correction_deg: 10.0 # after an actually settled TURN only: absorb small route changes during MOVE
+    settled_yaw_rate_deg_s: 5.0
+    settled_position_m: 0.04 # BRAKE: EKF 3-D hold error; GOAL: LIO-to-goal error
+    turn_position_tolerance_xy_m: 0.08 # TURN only: horizontal EKF hold error
+    turn_position_tolerance_z_m: 0.04  # TURN only: keep the height requirement
+    settled_speed_m_s: 0.08
+    settled_s: 1.0
+    replan_period: 1.0
+    no_replan_distance: 0.5
+    odometry_timeout: 0.5
+    # Horizontal norm limits + native vertical axis bounds; software, not PX4 parameters.
+    manager/max_vel: 0.20
+    manager/local_time_allocation: true # refit locally allocated time, then recheck complete uniform cubic
+    manager/route_guidance: true # compare one LOS-simplified, clearance-aware guide with the native warm start
+    manager/tracking_response_s: 0.5 # planning preference: flight 49 native velocity-target lag ~0.38–0.58 s; NOT feedback delay compensation
+    manager/max_acc: 0.30
+    manager/horizontal_norm_limits: true
+    manager/max_jerk: 0.60  # 3-D norm, including native 5% feasibility tolerance
+    manager/control_points_distance: 0.10
+    manager/feasibility_tolerance: 0.05
+    manager/planning_horizon: 2.0
+    manager/use_distinctive_trajs: false
+    manager/drone_id: 0
+    # Optional extra spacing OUTSIDE hard obstacle inflation / body-inset fence.
+    # A soft objective, not another forbidden band: narrow routes stay usable.
+    clearance/preferred_margin: 0.20
+    clearance/optimization_weight: 0.20
+    clearance/guide_weight: 2.0
+    # Stronger comfort preference for route guidance/selection only. Do not
+    # increase rebound/refine force at an already-moving PVA boundary.
+    clearance/route_preferred_margin: 0.25
+    optimization/dist0: 0.10 # native collision-triggered rebound distance
+    optimization/lambda_smooth: 1.0
+    optimization/lambda_bending: 0.0003 # arc-normalized tangent bending, in addition to native jerk
+    optimization/lambda_collision: 0.5  # also weights native terminal cost
+    optimization/lambda_feasibility: 0.1
+    optimization/lambda_fitness: 1.0

@@ -1,0 +1,24 @@
+/**:
+  ros__parameters:
+    environment: local_obstacles
+    # Physical crop and body geometry come from the shared scene.yaml.
+    map/local_half_size: [2.0, 2.0, 2.0]
+    map/observation_range: 2.5 # body-centered 3-D range; far returns never enter occupancy
+    # Keep low-altitude testing near the 0.2 m reference; raw map still stores all 3 m.
+    map/planning_height_min: 0.15
+    map/planning_height_max: 0.25
+    map/resolution: 0.10
+    # Keep measured floor returns (-0.40 to -0.22 m during the walk).
+    # Observation storage only: does not lower the flight fence or height band.
+    map/storage_padding_below: 0.20
+    # Horizontal-only voxel inflation. MapInput checks the remaining body
+    # height in collision queries: 0.30 m below / 0.11 m above the reference.
+    map/inflation_xy: 0.60
+    map/inflation_down: 0.0
+    map/inflation_up: 0.0
+    map/cloud_topic: /cloud_registered
+    map/timeout: 0.5
+    map/pose_slop: 0.06
+    map/retention_s: 0.3  # seconds; finite observation buffer, no permanent map
+    manager/planning_horizon: 1.8 # see a broader detour inside the unchanged 4 m window; exits retain velocity
+    optimization/lambda_collision: 1.0

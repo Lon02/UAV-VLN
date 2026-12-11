@@ -1,0 +1,19 @@
+/**:
+  ros__parameters:
+    fcu_url: /dev/serial/by-id/usb-3D_Robotics_PX4_FMU_v5.x_0-if00:921600
+    gcs_url: ""
+    tgt_system: 1
+    tgt_component: 1
+    # sys_status uses command services to query the autopilot version.
+    plugin_allowlist: [sys_status, sys_time, command, param, imu, local_position, vision_pose, setpoint_raw, rc_io]
+/**/time:
+  ros__parameters:
+    timesync_mode: MAVLINK
+    timesync_rate: 10.0
+    system_time_rate: 1.0
+    time_ref_source: fcu
+/**/local_position:
+  ros__parameters:
+    frame_id: px4_odom
+    tf.send: false
+    tf.child_frame_id: base_link

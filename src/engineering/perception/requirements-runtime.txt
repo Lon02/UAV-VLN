@@ -1,0 +1,4 @@
+numpy==1.26.4
+scipy==1.11.4
+openvino==2025.4.1
+# ROS Humble, OpenCV, PyYAML, psutil: existing system packages via --system-site-packages.

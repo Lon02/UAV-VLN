@@ -1,0 +1,21 @@
+# Software settings only; no PX4 parameter pull/push is performed.
+planning_frame: odom
+fcu_frame: px4_odom
+flight:
+  publish_hz: 50.0
+  takeoff_height: 0.20       # relative to the captured grounded body reference
+  # Shape internal takeoff/stop curves; NOT caps on upstream PVA samples.
+  max_speed: 0.20            # 3-D reference norm, m/s
+  max_acceleration: 0.30     # m/s^2
+  max_jerk: 0.60             # m/s^3
+  position_tolerance: 0.04   # actual settling error, m
+  speed_tolerance: 0.08      # actual settling speed, m/s
+  stable_s: 1.0
+  execution_timeout: 0.30       # maximum execution-timer gap, s
+  telemetry_timeout: 0.50    # pose/odometry age, s; heartbeat uses 2.5 s
+  future_tolerance: 0.05
+  pose_pair_tolerance: 0.10  # capture frame alignment using near-synchronous poses
+  prestream_s: 1.2
+  command_timeout: 3.0
+  takeoff_warning_s: 15.0    # warning only; no automatic in-air disarm
+  reference_timeout: 0.30   # current tracking sample age/gap; no deadline while HOLD

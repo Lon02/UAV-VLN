@@ -1,0 +1,14 @@
+topic: /camera/camera/color/image_raw/compressed
+title: RGB
+width: 848
+height: 480
+x: 1064
+y: 35
+native_size: true
+smooth_scaling: true
+always_on_top: true
+detections:
+  enabled: true
+  topic: /perception/objects
+  max_age_s: 0.5
+  target_only: true

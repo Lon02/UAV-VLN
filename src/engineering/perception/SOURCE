@@ -1,0 +1,16 @@
+runtime: OpenVINO 2025.4.1, direct Python runtime; no PyTorch/Ultralytics runtime import.
+model: YOLOE-26s-seg, https://github.com/ultralytics/assets/releases/download/v8.4.0/yoloe-26s-seg.pt ; static text prompts chair/table/cardboard box/person; no fine-tuning. Public box class ID remains 2.
+export: ultralytics 8.4.191, CPU PyTorch 2.6.0, ONNX 1.17.0 -> OpenVINO FP16 storage.
+preprocessing_and_postprocessing: letterbox, class-aware NMS and mask prototypes adapted to NumPy/OpenCV from Ultralytics. The selected export uses v8.4.191 process_mask: upsample logits, threshold and crop at image resolution, declared as mask_decode=upsample_then_crop. Existing manifests without that field retain the v8.3.228 prototype-resolution crop for old 11s exports.
+demo_adapter: Rules select a fixed category from text; future language-model extraction uses the same category interface.
+photometric_input: Original RGB after a 5-second camera startup warmup, no software gamma. New RGB evidence is lossless PNG because JPEG changed detection scores in the box comparison. JPEG remains visualization-only.
+source: https://github.com/ultralytics/ultralytics/tree/v8.4.191
+license: AGPL-3.0; accompanying upstream notice in LICENSE.ultralytics.
+text_encoder: mobileclip2_b.ts for the selected 26s export. Export only, not loaded by runtime.
+tokenizer: https://github.com/ultralytics/CLIP commit 7ffa84b3bfa40c42ecc1c77147a855e69cb2dd40, export only.
+static_object_records: Conceptual reference to VLFM ObjectPointCloudMap (references/exploration/VLFM/vlfm/mapping/object_point_cloud_map.py); our bounded per-instance surface records do not copy its Open3D cloud accumulation or navigation policy.
+color_filter: OpenCV HSV/inRange color-segmentation conventions, https://docs.opencv.org/4.x/df/d9d/tutorial_py_colorspaces.html ; mask-internal brown evidence distinguishes this demo's brown target from black avoidance boxes.
+compressed_visualization: sensor_msgs/CompressedImage, standard image_transport JPEG; RViz uses ros-humble-compressed-image-transport. No extra ML model.
+lidar_fusion: ROI/mask projection + foreground Euclidean clustering, engineering references https://autowarefoundation.github.io/autoware_universe/main/perception/autoware_image_projection_based_fusion/docs/roi-pointcloud-fusion/ and https://pointclouds.org/documentation/tutorials/cluster_extraction.html ; custom measurement-time implementation, no Autoware/PCL binary dependency.
+image_association: IoU and one-to-one linear assignment inspired by SORT, https://github.com/abewley/sort ; not its full Kalman tracker or a learned re-ID network.
+geometry_runtime: SciPy 1.11.4 cKDTree/linear_sum_assignment; installed only in this module's .venv, compatible with pinned NumPy 1.26.4.

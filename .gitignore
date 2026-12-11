@@ -1,0 +1,46 @@
+# Local system/editor artifacts and unrelated mount entries.
+/lost+found/
+/.hidden
+/.local/
+/.vscode/
+
+# Build outputs, Python virtual environments, caches, and model weights.
+/src/**/build/
+/src/**/install/
+/src/**/devel/
+/src/**/.venv*/
+/src/**/cache/
+/src/**/tmp/
+/src/**/models/
+/src/**/.cache/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.o
+*.a
+*.so
+*.so.*
+*.dll
+*.pdb
+*.cl_cache
+*.blob
+*.pt
+*.pth
+*.onnx
+*.safetensors
+*.ts
+
+# Runtime logs, rosbags, flight logs, and binary recordings.
+/src/**/log/
+/src/**/Log/*
+!/src/**/Log/.gitkeep
+/src/**/PCD/*
+!/src/**/PCD/.gitkeep
+*.db3
+*.db3-shm
+*.db3-wal
+*.mcap
+*.ulg
+*.npy
+*.npz

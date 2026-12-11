@@ -1,0 +1,66 @@
+# Static vocabulary; edit and rerun setup.sh to rebuild the model.
+classes:
+  - {name: chair, label: 椅子}
+  - {name: table, label: 桌子}
+  - {name: box, label: 纸箱}
+  - {name: person, label: 人}
+input_hw: [480, 864]
+checkpoint: yoloe-26s-seg.pt
+# Model text prompts follow the same index order as the public class IDs above.
+text_prompts: [chair, table, cardboard box, person]
+model: models/yoloe-26s-cardboard-480x864/model.xml
+device: GPU
+confidence: 0.25
+camera_warmup_s: 5.0
+iou: 0.50
+max_detections: 12
+max_inference_hz: 5.0
+max_input_age_s: 0.30
+# Optional --field-scene diagnostic using shared scene.yaml; off by default.
+# Floor-standing carton eligibility, NOT a substitute for LiDAR position.
+field_scope:
+  ground_tolerance_m: 0.06
+  bottom_pixel_tolerance: 2.0
+rgb_depth_slop_s: 0.04
+depth_range_m: [0.20, 5.0]
+min_depth_pixels: 30
+rgb_topic: /camera/camera/color/image_raw
+depth_topic: /camera/camera/aligned_depth_to_color/image_raw
+camera_info_topic: /camera/camera/color/camera_info
+world_frame: odom
+lidar:
+  topic: /cloud_registered
+  history_s: 0.30
+  tf_wait_s: 0.12
+  max_history_scans: 8
+  optical_range_m: [0.20, 8.0]
+  cluster_tolerance_m: 0.15
+  min_points: 5
+  min_scans: 2
+# This demo's brown target box versus black avoidance boxes. HSV H uses 0..179.
+box_appearance:
+  enabled: true
+  brown_hue: [5, 35]
+  brown_min_saturation: 50
+  brown_min_fraction: 0.35
+tracking:
+  image_gap_s: 1.0
+  image_iou_gate: 0.10
+  association_distance_m: 0.40
+  innovation_z_m: 0.30
+  confirmation_hits: 3
+  confirmation_window_s: 3.0
+  max_dispersion_m: 0.12
+  fresh_s: 1.0
+  retention_s: 120.0
+  max_tracks: 12
+# Save one lossless RGB/mask sample per second and bounded detection-loss events.
+evidence:
+  interval_s: 1.0
+  max_samples: 600
+# Demo-only text adapter; not model prompts and does not require re-export.
+target_aliases:
+  chair: [椅]
+  table: [桌]
+  box: [箱子, 纸盒, 快递箱, 快递盒, carton, cardboard box, shipping box]
+  person: [人员, 行人]

@@ -1,0 +1,22 @@
+# Read-only LOCAL geometric routes, not optimized/executable trajectories.
+# Z must match the hover height. At most 9 candidates, one shared 12 ms budget.
+std_msgs/Header header
+builtin_interfaces/Time execution_epoch
+geometry_msgs/Point[] targets
+float64[] terminal_yaws
+# Final observation-station reserve, not additional route inflation. Zero = legacy.
+float64 stop_clearance_m
+---
+bool ready
+string detail
+bool[] reachable
+# False means the shared computation budget ended before deciding this entry;
+# it is NOT proof of an obstacle or an unreachable route.
+bool[] evaluated
+# A globally admitted goal outside CURRENT query bounds is not proven reachable.
+bool[] outside_local_window
+float64[] path_length_m
+float64[] estimated_time_s
+# Existing planner soft-clearance objective at the STOP/observation endpoint.
+# Dimensionless, zero outside the configured preferred margin. Not reachability.
+float64[] endpoint_clearance_cost

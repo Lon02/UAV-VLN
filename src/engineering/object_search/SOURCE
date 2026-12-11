@@ -1,0 +1,31 @@
+Geometric frontier extraction and principal-axis subdivision:
+https://github.com/Robotics-STAR-Lab/ApexNav, branch Lite-Apexnav
+Commit: 63c3ed41a156e8b5f097a010cec6d49c2ccd3dea
+Original: src/planner/plan_env/src/frontier_map2d.cpp
+License: GPL-3.0; retained as LICENSE.ApexNav.
+
+Ordinary frontier selection/task management reference:
+https://github.com/robo-friends/m-explore-ros2/blob/main/explore/src/frontier_search.cpp
+https://github.com/robo-friends/m-explore-ros2/blob/main/explore/src/explore.cpp
+Local rank follows frontierCost with potential_scale=3, gain_scale=1, 0.2 m grid.
+
+Current adaptation (2026-10-30): geometry-only frontier selection; measured-side
+safe stations; visit/failure memory; existing native EvaluateGoals/Navigate
+admission and checked handover. Detection has no bearing/coverage utility and
+only a fresh confirmed static-object position switches to approach.
+Observation stations reserve 0.15 m beyond existing inflation/reference fence,
+including native query/action rechecks; passage inflation is unchanged.
+Adjacent station relocations below 0.45 m are suppressed, not whole frontiers.
+Approach uses a near-side 1.2-1.6 m candidate region, preserving the complete
+occupied target, shared body/fence rules, fixed hover height and manual priority.
+Prior camera-NBV/combined implementations remain only in log snapshots.
+No upstream Habitat/CLIP/Nav2/controller runtime is included.
+
+Geometry-aware approach (2026-10-30): retained measured static geometry screens
+parking regions before native query/action. A measured staging pose is used
+only when observed obstacles block access; ordinary direct approaches remain.
+Staging/final stops reserve 0.15 m, without widening corridor occupancy.
+Architectural reference: navigation to a staging pose before final approach:
+https://api.nav2.org/nav2-rolling/html/md_nav2_docking_README.html
+This is an engineering adaptation using our existing measured connectivity and
+EGO/PX4 interface, not copied docking control or an added Nav2 dependency.

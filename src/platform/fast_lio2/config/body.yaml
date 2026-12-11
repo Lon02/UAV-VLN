@@ -1,0 +1,8 @@
+# LiDAR point-cloud origin pose in base_link (FLU).
+lidar_position_m: [0.02, 0.0, -0.15]
+# R_B_L = Rz(90 deg) Rx(150 deg), intrinsic Z then new X.
+lidar_rotation_zx_deg: [90.0, 150.0]
+gravity_initialization_s: 2.0
+# Measurement-age budget for pose output and initialization IMU.
+# Raw FAST-LIO topics and measurement timestamps are unchanged.
+max_pose_age_s: 0.5

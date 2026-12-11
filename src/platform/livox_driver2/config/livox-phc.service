@@ -1,0 +1,15 @@
+[Unit]
+Description=Sync LiDAR NIC hardware clock from NUC system time
+Documentation=man:phc2sys(8) man:phc_ctl(8)
+BindsTo=sys-subsystem-net-devices-enp86s0.device
+After=sys-subsystem-net-devices-enp86s0.device
+
+[Service]
+Type=simple
+# Set only the NIC clock before it starts advertising time to the LiDAR.
+ExecStartPre=/usr/sbin/phc_ctl enp86s0 set
+# Livox's documented setup uses PHC = system UTC (offset 0).
+# CLOCK_REALTIME is the source, never the clock being adjusted.
+ExecStart=/usr/sbin/phc2sys -s CLOCK_REALTIME -c enp86s0 -O 0 -m
+Restart=on-failure
+RestartSec=2

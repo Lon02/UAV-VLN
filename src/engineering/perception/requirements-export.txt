@@ -1,0 +1,6 @@
+numpy==1.26.4
+opencv-python==4.11.0.86
+ultralytics==8.4.191
+openvino==2025.4.1
+onnx==1.17.0
+# Install CPU torch==2.6.0+cpu / torchvision==0.21.0+cpu first; see setup.sh.

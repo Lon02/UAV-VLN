@@ -1,0 +1,23 @@
+# Task navigation at the existing hover height. RViz XY goals stay unchanged.
+std_msgs/Header header
+builtin_interfaces/Time execution_epoch
+geometry_msgs/Point target
+bool use_yaw
+float64 yaw
+# Extra horizontal clearance beyond the existing inflated map/reference fence
+# at the FINAL stop only. Zero preserves ordinary navigation/approach behavior.
+float64 stop_clearance_m
+---
+uint8 REACHED=0
+uint8 PREEMPTED=1
+uint8 BLOCKED=2
+uint8 INPUT_LOST=3
+uint8 PERMISSION_LOST=4
+uint8 CANCELED=5
+uint8 code
+string detail
+---
+string phase
+float64 position_error_m
+float64 yaw_error_rad
+bool map_fresh

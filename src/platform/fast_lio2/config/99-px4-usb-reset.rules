@@ -1,0 +1,3 @@
+# Allow the vln user (via dialout) to reset the PX4 USB CDC device after a
+# PX4 power transition. This replaces a manual USB unplug/replug.
+SUBSYSTEM=="usb", ATTR{idVendor}=="26ac", ATTR{idProduct}=="0032", MODE="0660", GROUP="dialout"

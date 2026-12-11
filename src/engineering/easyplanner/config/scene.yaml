@@ -1,0 +1,23 @@
+/**:
+  ros__parameters:
+    field/enabled: true
+    # New-extrinsics handheld perimeter: field_20261026_214346_986899.
+    # Fit each edge from the rotated full body envelope; the sides are not
+    # exactly parallel. Use an INSCRIBED 6.50 x 6.15 m axis-aligned crop,
+    # including +/-0.5 s edge-selection checks, rounded inward to 5 cm.
+    # See that recording's analysis/summary.json and boundary_fit.png.
+    field/minimum: [-0.90, -1.20, -0.26]
+    field/maximum: [5.60, 4.95, 2.74]
+    # Initialize localization at the same physical start and heading as the walk.
+    # No additional 0.5 m takeoff relocation is applied to this measured frame.
+    field/takeoff_offset: [0.0, 0.0, 0.0]
+    # Shared by obstacle inflation and virtual fence; not PX4 parameters.
+    vehicle/half_x: 0.375
+    vehicle/half_y: 0.375
+    vehicle/below: 0.26
+    vehicle/above: 0.07
+    # Reference inset ~= 0.60 m: 0.5303 m all-yaw body + 0.07 m reserve.
+    # Test choice, not a measured upper bound on tracking drift.
+    vehicle/horizontal_error_margin: 0.07
+    vehicle/horizontal_extra_margin: 0.0
+    vehicle/vertical_error_margin: 0.04
