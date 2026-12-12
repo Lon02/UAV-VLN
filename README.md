@@ -11,7 +11,9 @@
 │   ├── easyplanner.sh          # 自动起飞 0.2 m + 点云避障 + 给点导航
 │   ├── object_search.sh        # 几何前沿探索 + 纸箱感知 + 避障接近 + 自动降落
 │   ├── map_record.sh           # 定位后手持录包（不解锁、不起飞）
-│   └── map_replay.sh           # 独立 ROS 域离线回放最新完整录包
+│   ├── map_replay.sh           # 独立 ROS 域离线回放最新完整录包
+│   ├── foxglove.sh             # 无头 Foxglove Bridge（供本地电脑远程看点云/RGB）
+│   └── qgc_bridge.sh           # 独立远程 QGroundControl 桥接（不开定位也能调参/下 ULog）
 └── src/
     ├── platform/               # 共用硬件驱动、传感器与定位
     │   ├── livox_driver2/      # Livox MID-360S 驱动、SDK、PTP 对时配置与手册
@@ -56,6 +58,8 @@ bash /data/scripts/object_search.sh --no-rviz
 |---|---|
 | `scripts/map_record.sh` | 定位后手持查看场地并录包，不开相机、不解锁 |
 | `scripts/map_replay.sh` | 在独立 ROS 域（`ROS_DOMAIN_ID=228`）回放最新完整包，不启动硬件 |
+| `scripts/foxglove.sh` | 启动轻量 `foxglove_bridge`（默认实机域 0 / 端口 8765；加 `--replay` 切回放域 228），本地 Foxglove Studio 连 `ws://192.168.199.115:8765` |
+| `scripts/qgc_bridge.sh` | 不开定位时独立桥接 CUAV V5+ 到 TCP `5760`（定位运行期间由 `localization.sh` 内置 MAVROS 自动提供同一 TCP `5760` 接口），供本地 QGC 无线调参/下载 ULog |
 
 ## 硬件与坐标约定
 

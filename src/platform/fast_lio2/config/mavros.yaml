@@ -1,7 +1,8 @@
 /**:
   ros__parameters:
     fcu_url: /dev/serial/by-id/usb-3D_Robotics_PX4_FMU_v5.x_0-if00:921600
-    gcs_url: ""
+    # On-demand TCP server for remote QGroundControl (zero Wi-Fi traffic when idle).
+    gcs_url: "tcp-l://0.0.0.0:5760"
     tgt_system: 1
     tgt_component: 1
     # sys_status uses command services to query the autopilot version.
