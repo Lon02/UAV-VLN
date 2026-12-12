@@ -160,11 +160,17 @@ def main():
         command = [str(executable), '--ros-args', '-r', '__node:=livox_lidar_publisher']
         for key, value in parameters.items():
             command.extend(['-p', f'{key}:={value}'])
+        mavros_cmd = ['ros2', 'run', 'mavros', 'mavros_node', '--ros-args',
+                      '--params-file', str(ROOT / 'config/mavros.yaml')]
+        qgc_url = os.environ.get('QGC_URL')
+        if qgc_url is None and os.environ.get('QGC_IP'):
+            qgc_url = f"udp://@{os.environ['QGC_IP']}:14550"
+        if qgc_url is not None:
+            mavros_cmd.extend(['-p', f'gcs_url:={qgc_url}'])
         commands = [
             ('雷达驱动', command, runtime),
             ('FAST-LIO2', fastlio, ROOT),
-            ('MAVROS', ['ros2', 'run', 'mavros', 'mavros_node', '--ros-args',
-                        '--params-file', str(ROOT / 'config/mavros.yaml')], ROOT),
+            ('MAVROS', mavros_cmd, ROOT),
             ('机体变换与外部位姿输入', [sys.executable, '-u', str(ROOT / 'src/pose_output.py')], ROOT),
         ]
 
