@@ -11,4 +11,5 @@ export LD_LIBRARY_PATH="$ROOT/src/platform/livox_driver2/install/sdk/lib${LD_LIB
 export ROS_LOG_DIR="$ROOT/src/platform/fast_lio2/log/ros"
 mkdir -p "$ROS_LOG_DIR"
 
+python3 "$ROOT/scripts/px4_usb_wake.py" || true
 exec python3 -u "$ROOT/src/platform/fast_lio2/src/localization.py" "$@"

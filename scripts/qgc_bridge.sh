@@ -42,6 +42,7 @@ if pgrep -x mavros_node >/dev/null 2>&1; then
 fi
 
 FCU_DEV="${FCU_URL%:*}"
+python3 "$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/px4_usb_wake.py" || true
 if [[ ! -e "$FCU_DEV" ]]; then
   echo "未检测到飞控 USB 串口: $FCU_DEV" >&2
   echo "请确认 CUAV V5+ 已通过 USB 连接到 NUC 并上电。" >&2
