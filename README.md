@@ -58,7 +58,7 @@ bash /data/scripts/object_search.sh --no-rviz
 |---|---|
 | `scripts/map_record.sh` | 定位后手持查看场地并录包，不开相机、不解锁 |
 | `scripts/map_replay.sh` | 在独立 ROS 域（`ROS_DOMAIN_ID=228`）回放最新完整包，不启动硬件 |
-| `scripts/foxglove.sh` | 启动轻量 `foxglove_bridge`（默认实机域 0 / 端口 8765；加 `--replay` 切回放域 228），本地 Foxglove Studio 连 `ws://192.168.199.115:8765` |
+| `scripts/foxglove.sh` | 启动轻量 `foxglove_bridge`（默认实机域 0 / 端口 8765；加 `--replay` 切回放域 228），本地 Foxglove Studio 连 `ws://192.168.199.115:8765`，配套深色科研布局见 [foxglove_uav_vln.json](config/foxglove_uav_vln.json) |
 | `scripts/qgc_bridge.sh` | 不开定位时独立桥接 CUAV V5+ 到 TCP `5760`（定位运行期间由 `localization.sh` 内置 MAVROS 自动提供同一 TCP `5760` 接口），供本地 QGC 无线调参/下载 ULog |
 
 ## 硬件与坐标约定

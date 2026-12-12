@@ -1,0 +1,237 @@
+{
+  "configById": {
+    "3D!uav3d": {
+      "cameraState": {
+        "perspective": true,
+        "distance": 8.5,
+        "targetOffset": [2.0, 1.8, 0.2],
+        "thetaOffset": 45,
+        "fovy": 45,
+        "near": 0.05,
+        "far": 200,
+        "target": [0, 0, 0],
+        "targetOrientation": [0, 0, 0, 1],
+        "phi": 58
+      },
+      "followMode": "follow-none",
+      "followTf": "odom",
+      "scene": {
+        "backgroundColor": "#0e1117",
+        "enableStats": false,
+        "labelScaleFactor": 0.85,
+        "meshUpAxis": "z_up",
+        "transforms": {
+          "editable": false,
+          "showLabel": true,
+          "enablePreloading": true,
+          "axisScale": 0.45,
+          "lineColor": "#475569",
+          "lineWidth": 1.5
+        }
+      },
+      "transforms": {
+        "frame:odom": { "visible": true },
+        "frame:base_link": { "visible": true },
+        "frame:camera_init": { "visible": false },
+        "frame:body": { "visible": false },
+        "frame:livox_frame": { "visible": false },
+        "frame:base_link_frd": { "visible": false },
+        "frame:odom_ned": { "visible": false },
+        "frame:px4_odom": { "visible": false },
+        "frame:camera_link": { "visible": false },
+        "frame:camera_color_frame": { "visible": false },
+        "frame:camera_color_optical_frame": { "visible": false },
+        "frame:camera_depth_frame": { "visible": false },
+        "frame:camera_depth_optical_frame": { "visible": false }
+      },
+      "topics": {
+        "/cloud_registered": {
+          "visible": true,
+          "pointSize": 4,
+          "pointShape": "circle",
+          "colorMode": "colormap",
+          "colorField": "z",
+          "colorMap": "turbo",
+          "minValue": -0.3,
+          "maxValue": 1.8,
+          "decayTime": 0
+        },
+        "/planning/map/occupied": {
+          "visible": true,
+          "pointSize": 8,
+          "pointShape": "square",
+          "colorMode": "flat",
+          "flatColor": "#ff6b4ab3"
+        },
+        "/planning/path": {
+          "visible": true,
+          "lineWidth": 0.06,
+          "gradient": ["#00e5ff", "#a855f7"]
+        },
+        "/planning/actual_path": {
+          "visible": true,
+          "lineWidth": 0.05,
+          "gradient": ["#fbbf24", "#f97316"]
+        },
+        "/localization/pose": {
+          "visible": true,
+          "type": "arrow",
+          "arrowScale": [0.65, 0.14, 0.14],
+          "color": "#22d3ee"
+        },
+        "/goal_point": {
+          "visible": true
+        },
+        "/object_search/target_marker": {
+          "visible": true
+        },
+        "/perception/target_markers": {
+          "visible": true
+        },
+        "/planning/workspace": {
+          "visible": true
+        },
+        "/planning/map/bounds": {
+          "visible": true
+        },
+        "/perception/image/compressed": {
+          "visible": false
+        },
+        "/camera/camera/color/image_raw/compressed": {
+          "visible": false
+        },
+        "/camera/camera/color/camera_info": {
+          "visible": false
+        }
+      },
+      "layers": {
+        "grid!uavgrid": {
+          "visible": true,
+          "frameLocked": true,
+          "label": "场地参考网格 (1m)",
+          "instanceId": "grid!uavgrid",
+          "layerId": "foxglove.Grid",
+          "frameId": "odom",
+          "size": 12,
+          "divisions": 12,
+          "lineWidth": 1,
+          "color": "#263248",
+          "position": [2.0, 1.8, -0.26],
+          "rotation": [0, 0, 0],
+          "order": 1
+        }
+      },
+      "publish": {
+        "type": "pose",
+        "poseTopic": "/move_base_simple/goal",
+        "pointTopic": "/clicked_point",
+        "poseEstimateTopic": "/initialpose",
+        "poseEstimateXDeviation": 0.5,
+        "poseEstimateYDeviation": 0.5,
+        "poseEstimateThetaDeviation": 0.26179939
+      }
+    },
+    "Image!uavrgb": {
+      "cameraState": {
+        "distance": 20,
+        "perspective": true,
+        "phi": 60,
+        "target": [0, 0, 0],
+        "targetOffset": [0, 0, 0],
+        "targetOrientation": [0, 0, 0, 1],
+        "thetaOffset": 45,
+        "fovy": 45,
+        "near": 0.5,
+        "far": 5000
+      },
+      "followMode": "follow-pose",
+      "scene": {},
+      "transforms": {},
+      "topics": {},
+      "layers": {},
+      "publish": {
+        "type": "point",
+        "poseTopic": "/move_base_simple/goal",
+        "pointTopic": "/clicked_point",
+        "poseEstimateTopic": "/initialpose",
+        "poseEstimateXDeviation": 0.5,
+        "poseEstimateYDeviation": 0.5,
+        "poseEstimateThetaDeviation": 0.26179939
+      },
+      "imageMode": {
+        "imageTopic": "/perception/image/compressed",
+        "calibrationTopic": "/camera/camera/color/camera_info",
+        "flipHorizontal": false,
+        "flipVertical": false,
+        "rotation": 0,
+        "smooth": true
+      }
+    },
+    "Plot!uavpose": {
+      "paths": [
+        {
+          "timestampMethod": "receiveTime",
+          "value": "/localization/pose.pose.position.z",
+          "enabled": true,
+          "color": "#22d3ee",
+          "label": "高度 Z (m)"
+        },
+        {
+          "timestampMethod": "receiveTime",
+          "value": "/localization/pose.pose.position.x",
+          "enabled": true,
+          "color": "#a78bfa",
+          "label": "位置 X (m)"
+        },
+        {
+          "timestampMethod": "receiveTime",
+          "value": "/localization/pose.pose.position.y",
+          "enabled": true,
+          "color": "#34d399",
+          "label": "位置 Y (m)"
+        }
+      ],
+      "showXAxisLabels": true,
+      "showYAxisLabels": true,
+      "showLegend": true,
+      "legendDisplay": "floating",
+      "showPlotValuesInLegend": true,
+      "isSynced": true,
+      "xAxisVal": "timestamp",
+      "sidebarDimension": 240,
+      "followingViewWidth": 30,
+      "foxglovePanelTitle": "位姿曲线 (odom)"
+    },
+    "RawMessages!uavstate": {
+      "diffEnabled": false,
+      "diffMethod": "custom",
+      "diffTopicPath": "",
+      "showFullMessageForDiff": false,
+      "topicPath": "/object_search/state",
+      "fontSize": 12,
+      "expansion": "all",
+      "foxglovePanelTitle": "任务状态 (可切 /offboard/state)"
+    }
+  },
+  "globalVariables": {},
+  "userNodes": {},
+  "playbackConfig": {
+    "speed": 1
+  },
+  "layout": {
+    "direction": "row",
+    "first": "3D!uav3d",
+    "second": {
+      "direction": "column",
+      "first": "Image!uavrgb",
+      "second": {
+        "direction": "column",
+        "first": "Plot!uavpose",
+        "second": "RawMessages!uavstate",
+        "splitPercentage": 54
+      },
+      "splitPercentage": 38
+    },
+    "splitPercentage": 68
+  }
+}
